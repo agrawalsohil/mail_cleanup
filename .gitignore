@@ -1,0 +1,46 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+
+# --- Secrets & credentials (NEVER commit) ---
+.env
+.env.*
+!.env.example
+backend/credentials/
+*.token.json
+token-*.json
+
+# --- Runtime data & artifacts ---
+data/
+*.db
+reports/
+*.xlsx
+*.pdf
+*.csv
+
+# --- Frontend ---
+node_modules/
+frontend/dist/
+frontend/.vite/
+# Generated build artifacts (compiled from the .ts sources)
+frontend/vite.config.js
+frontend/vite.config.d.ts
+*.tsbuildinfo
+
+# --- Author-only docs (kept locally, not part of the public repo) ---
+docs/showcase/
+docs/gmail_cleanup_tool.docx
+*.docx
+BACKLOG.md
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

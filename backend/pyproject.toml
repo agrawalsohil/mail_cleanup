@@ -1,0 +1,47 @@
+[project]
+name = "gmail-cleanup-web"
+version = "0.1.0"
+description = "FastAPI backend for the Gmail Cleanup web app (scan inbox, report senders, trash by deny-list)."
+authors = [{ name = "Sohil Agrawal" }]
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "itsdangerous>=2.2",
+    "python-multipart>=0.0.9",
+    "google-api-python-client>=2.130",
+    "google-auth>=2.30",
+    "google-auth-oauthlib>=1.2",
+    "openpyxl>=3.1",
+    "reportlab>=4.2",
+    "PyYAML>=6.0",
+    "cryptography>=42.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "httpx>=0.27",
+    "ruff>=0.5",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+# basetemp kept inside the project: the shared Windows %TEMP% isn't scannable in some
+# sandboxed shells, which breaks pytest's tmp_path fixture.
+addopts = "-q --basetemp=.pytest_tmp"
+
+[tool.ruff]
+line-length = 100
